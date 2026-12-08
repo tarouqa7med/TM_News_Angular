@@ -1,7 +1,30 @@
 
 <div class=" newsList m-auto row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xxl-4 m-0 px-3 mb-5 g-4">
-        @for (item of newsArr(); track $index) {
-                <app-news-cards [post]="item"></app-news-cards>
+        @if(news.postsArr.isLoading()) {
+                @for (item of newsArr(); track $index) {
+                        <div class="col">
+                                <div class="card rounded-4 overflow-hidden" aria-hidden="true" style="min-height: 550px; max-height: 550px;">
+                                        <img src="download.webp" class="card-img-top" alt="...">
+                                        <div class="card-body">
+                                                <h5 class="card-title placeholder-glow">
+                                                        <span class="placeholder col-6"></span>
+                                                </h5>
+                                                <p class="card-text placeholder-glow">
+                                                        <span class="placeholder col-7"></span>
+                                                        <span class="placeholder col-4"></span>
+                                                        <span class="placeholder col-4"></span>
+                                                        <span class="placeholder col-6"></span>
+                                                        <span class="placeholder col-8"></span>
+                                                </p>
+                                                <a class="btn btn-primary disabled placeholder col-6" aria-disabled="true"></a>
+                                        </div>
+                                </div>
+                        </div>
+                }
+        } @else {
+                @for (item of newsArr(); track $index) {
+                        <app-news-cards [post]="item"></app-news-cards>
+                }
         }
 </div>
 <app-pagination [total]="total()"></app-pagination>
