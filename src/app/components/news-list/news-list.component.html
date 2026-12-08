@@ -1,0 +1,7 @@
+
+<div class=" newsList m-auto row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xxl-4 m-0 px-3 mb-5 g-4">
+        @for (item of newsArr(); track $index) {
+                <app-news-cards [post]="item"></app-news-cards>
+        }
+</div>
+<app-pagination [total]="total()"></app-pagination>

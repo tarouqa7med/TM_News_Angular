@@ -1,0 +1,55 @@
+
+nav {
+        background-color: var(--navbar1);
+        transition-duration: 200ms;
+}
+
+.animated-text {
+        background-color: transparent;
+        height: 100px;
+
+        & svg {
+                font-family: "Rubik Wet Paint", sans-serif;
+                width: 100%;
+                max-width: 270px;
+                height: 100%;
+
+                & text {
+                        animation: stroke-draw 2s infinite alternate;
+                        stroke-width: 2;
+                        stroke: white;
+                        font-size: 40px;
+                }
+        }
+}
+
+// KeyFrames
+
+@keyframes stroke-draw {
+        0% {
+                fill: black;
+                stroke: white;
+                stroke-dashoffset: 25%;
+                stroke-dasharray: 0 50%;
+                stroke-width: 2;
+        }
+
+        70% {
+                fill: black;
+                stroke: white;
+        }
+
+        80% {
+                fill: black;
+                stroke: white;
+                stroke-width: 3;
+        }
+
+        100% {
+                fill: whitesmoke;
+                stroke: rgba(54, 95, 160, 0);
+                stroke-dashoffset: -25%;
+                stroke-dasharray: 50% 0;
+                stroke-width: 0;
+        }
+}

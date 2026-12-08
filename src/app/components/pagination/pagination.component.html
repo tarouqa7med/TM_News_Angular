@@ -1,0 +1,21 @@
+<nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+
+                <li class="page-item {{(news.currentPage() == 1)?'disabled':''}}"
+                (click)="news.page(news.currentPage() - 1)">
+                        <a class="page-link">Previous</a>
+                </li>
+                
+                @for (item of Li(); track $index) {
+                        <li class="page-item {{(item.isActivee)?'active':''}}"
+                        (click)="news.page(item.page)">
+                                <a class="page-link" href="#">{{item.page}}</a>
+                        </li>
+                }
+
+                <li class="page-item {{(news.currentPage() == Li().length)?'disabled':''}}"
+                (click)="news.page(news.currentPage() + 1)">
+                        <a class="page-link" href="#">Next</a>
+                </li>
+        </ul>
+</nav>

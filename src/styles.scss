@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "bootstrap";
+
+[data-theme-value='Light'] {
+        --bg-color1: #ffe4e9;
+        --navbar1: #ffb0bd;
+        --text-color: black;
+}
+
+[data-theme-value='Dark'] {
+        --bg-color1: #36020a;
+        --navbar1: #ad2d42;
+        --text-color: white;
+}
+
+body {
+        position: relative;
+        background-color: var(--bg-color1);
+        transition-duration: 200ms;
+}

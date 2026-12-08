@@ -1,0 +1,23 @@
+<form #form action="" (submit)="fire($event, Category, Search)">
+        <div class="row search m-auto my-5 d-flex m-0 w-75">
+                <div class="col-lg-6 mb-3 p-0 pe-lg-3">
+                        <label for="Category" class="form-label fs-4 fw-bold">Category :</label>
+                        <select #Category name="Category" class="form-control border border-1 border-black" id="Category">
+                                <option value="" selected hidden></option>
+                                <option value="Business">Business</option>
+                                <option value="Health">Health</option>
+                                <option value="Science">Science</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Technology">Technology</option>
+                        </select>
+                </div>
+                <div class="col-lg-6 mb-3 p-0 ps-lg-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                                <label for="Search" class="form-label fs-4 fw-bold">Search :</label>
+                                <span class="badge text-bg-danger p-2">{{total()}} articles</span>
+                        </div>
+                        <input #Search type="text" class="form-control border border-1 border-black" id="Search" [(ngModel)]="articles.searchInput">
+                </div>
+                <button class="btn btn-danger w-50 m-auto mt-3" type="submit">Submit</button>
+        </div>
+</form>
