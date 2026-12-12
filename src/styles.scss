@@ -17,7 +17,18 @@
 
 body {
         position: relative;
-        background-color: var(--bg-color1);
+        background: var(--bg-color1);
+        box-shadow: 0 2px 2px white inset;
         transition-duration: 200ms;
         transition-delay: 100ms;
+}
+body::-webkit-scrollbar {
+        width: 10px;
+        background-color: var(--bg-color1);
+}
+body::-webkit-scrollbar-thumb {
+        width: 10px;
+        background-color: var(--navbar1);
+        border-radius: 3px;
+        box-shadow: 2px 1px 3px  rgba(0, 0, 0, 0.276) inset;
 }

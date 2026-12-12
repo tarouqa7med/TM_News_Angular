@@ -27,6 +27,7 @@ export class ApiService {
 
         page(page: number) {
                 this.currentPage.set(page);
+                console.log(this.postsArr.value());
         }
 
         searchFilter(category: string, search: string) {
