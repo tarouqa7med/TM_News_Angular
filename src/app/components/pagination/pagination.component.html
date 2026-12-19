@@ -3,19 +3,22 @@
 
                 <li class="page-item {{(news.currentPage() <= 1)?'disabled':''}}" #liPrev
                 (click)="news.page(news.currentPage() - 1, liPrev)">
-                        <a class="page-link">Previous</a>
+                        <a class="page-link"
+                        [class.box-shadow]="false">Previous</a>
                 </li>
                 
                 @for (item of Li(); track $index) {
                         <li class="page-item {{(item.isActivee)?'active':''}}"
                         (click)="news.pageLi(item.page)">
-                                <a class="page-link" href="#">{{item.page}}</a>
+                                <a class="page-link"
+                                [class.box-shadow]="false">{{item.page}}</a>
                         </li>
                 }
 
                 <li class="page-item {{(news.currentPage() >= Li().length)?'disabled':''}}" #liNext
                 (click)="news.page(news.currentPage() + 1, liNext)">
-                        <a class="page-link" href="#">Next</a>
+                        <a class="page-link"
+                        [class.box-shadow]="false">Next</a>
                 </li>
         </ul>
 </nav>

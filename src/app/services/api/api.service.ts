@@ -8,6 +8,7 @@ export class ApiService {
         category = signal("business");
         currentPage = signal<number>(1);
         pageSize = signal<number>(100);
+        readonly itemsPerPage = 10;
 
         postsArr = httpResource<any>(
                 () => ({
@@ -18,7 +19,7 @@ export class ApiService {
                                 apiKey: "64968464080040f2801f4d0d24836f6f",
                                 // apiKey: "949a57d32a5a4921919bfbca115627af",
                                 pageSize: this.pageSize(),
-                                page: this.currentPage()
+                                page: 1
                         }
                 }),
                 {

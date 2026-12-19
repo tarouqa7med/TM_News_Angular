@@ -12,7 +12,10 @@ import { PaginationComponent } from '../pagination/pagination.component';
 })
 export class NewsListComponent {
         news = inject(ApiService);
-        newsArr = computed<any>(() => this.news.postsArr.value());
+        newsArr = computed<any>(() => {
+                const start = (this.news.currentPage() - 1) * this.news.itemsPerPage;
+                return this.news.postsArr.value().slice(start, start + this.news.itemsPerPage);
+        });
         total = computed<number>(() => this.news.postsArr.value().length);
 
 }

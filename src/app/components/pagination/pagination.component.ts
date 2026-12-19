@@ -16,7 +16,7 @@ export class PaginationComponent {
 
         Li = computed<any[]>(() => {
                 let r = <any>[];
-                let s = Math.ceil(this.total()/9);
+                let s = Math.ceil(this.total() / this.news.itemsPerPage);
 
                 for (let index = 1; index <= s; index++) {
                         r.push({
