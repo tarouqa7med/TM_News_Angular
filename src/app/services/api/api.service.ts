@@ -7,6 +7,7 @@ export class ApiService {
         searchInput = signal("");
         category = signal("business");
         currentPage = signal<number>(1);
+        pageSize = signal<number>(100);
 
         postsArr = httpResource<any>(
                 () => ({
@@ -15,7 +16,7 @@ export class ApiService {
                                 q: this.searchInput(),
                                 category: this.category(),
                                 apiKey: "949a57d32a5a4921919bfbca115627af",
-                                pageSize: 30,
+                                pageSize: this.pageSize(),
                                 page: this.currentPage()
                         }
                 }),
@@ -25,9 +26,14 @@ export class ApiService {
                 }
         );
 
-        page(page: number) {
+        page(page: number, liii: HTMLLIElement) {
+                if (liii.classList.contains("disabled")) {
+                        return;
+                }
                 this.currentPage.set(page);
-                console.log(this.postsArr.value());
+        }
+        pageLi(page: number) {
+                this.currentPage.set(page);
         }
 
         searchFilter(category: string, search: string) {
