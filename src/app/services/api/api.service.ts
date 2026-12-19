@@ -15,7 +15,8 @@ export class ApiService {
                         params: {
                                 q: this.searchInput(),
                                 category: this.category(),
-                                apiKey: "949a57d32a5a4921919bfbca115627af",
+                                apiKey: "64968464080040f2801f4d0d24836f6f",
+                                // apiKey: "949a57d32a5a4921919bfbca115627af",
                                 pageSize: this.pageSize(),
                                 page: this.currentPage()
                         }
