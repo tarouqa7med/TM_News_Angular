@@ -4,23 +4,28 @@
 @import "bootstrap";
 
 [data-theme-value='Light'] {
-        --bg-color1: #ffe4e9;
-        --navbar1: #ffb0bd;
+        --bg-color1: #E9FBFF;
+        --bg-color2: #BEE8F3;
+        --bg-color3: #F0D9FF;
+        --navbar1: #cad3ff;
+        --navbar2: #99a1fe;
         --text-color: black;
 }
 
 [data-theme-value='Dark'] {
-        --bg-color1: #36020a;
-        --navbar1: #ad2d42;
+        --bg-color1: #0B1120;
+        --bg-color2: #01607A;
+        --bg-color3: #5B108C;
+        --navbar1: #3f51b5;
+        --navbar2: #1a237e;
         --text-color: white;
 }
 
 body {
         position: relative;
         background: var(--bg-color1);
-        box-shadow: 0 2px 2px white inset;
-        transition-duration: 200ms;
-        transition-delay: 100ms;
+        background: radial-gradient(at 81% 68%, var(--bg-color2), transparent 70%), radial-gradient(at 19% 32%, var(--bg-color3), transparent 70%), var(--bg-color1);
+        transition-duration: 500ms;
 }
 body::-webkit-scrollbar {
         width: 10px;
@@ -28,7 +33,7 @@ body::-webkit-scrollbar {
 }
 body::-webkit-scrollbar-thumb {
         width: 10px;
-        background-color: var(--navbar1);
+        background-color: var(--bg-color2);
         border-radius: 3px;
         box-shadow: 2px 1px 3px  rgba(0, 0, 0, 0.276) inset;
 }

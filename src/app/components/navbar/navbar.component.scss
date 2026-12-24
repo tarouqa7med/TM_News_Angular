@@ -1,7 +1,7 @@
 
 nav {
         background-color: var(--navbar1);
-        transition-duration: 200ms;
+        background: radial-gradient(at left top, var(--navbar1) 0%, var(--navbar2) 100%);
 }
 
 .animated-text {
